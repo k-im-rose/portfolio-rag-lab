@@ -17,7 +17,7 @@
 | Q1~Q9 변수 1개 비교 실험 | 청크 수 변경 1회 실시(10절). 저장한 답변·근거로 2차 채점(모델 재호출 없음), 동료 의견은 미실시 |
 | 동료 사용자 테스트 | **2026-12-08(화) 예정**(해커톤 팀원 3명, 스터디 모임, 약 10분) — 아직 진행하지 않음 |
 | 실제 채용 관계자 검증 | 미실시(헤드헌터 회신 대기) — 동료 테스트와 별개 |
-| GitHub Pages 배포·배포 주소 검증 | 21절 참고(진행 상태는 그곳에 기록) |
+| GitHub Pages 배포·배포 주소 검증 | 배포 완료(2026-12-04): https://k-im-rose.github.io/portfolio-rag-lab/ , 저장소 https://github.com/k-im-rose/portfolio-rag-lab . 배포 주소에서 정적 로딩·15청크·오류 화면 확인. 배포 주소에서 Ollama로 답변까지 가는 확인은 미완료(21절) |
 | 공개용 Worker(Cloudflare) | 미실시(가입 안내만 준비, 22절) |
 
 ## 구조
@@ -340,3 +340,5 @@ node scripts/verify-sources.mjs
 ## 22. 방문자용 서버 모델 준비 (Cloudflare)
 - 계획과 가입 절차: [docs/visitor-model-verification-plan.md](docs/visitor-model-verification-plan.md), [docs/release-plan-and-submission.md](docs/release-plan-and-submission.md). 가입·API 토큰·외부 전송은 아직 하지 않았다(사용자 가입 후, 무료 사용 조건과 전송 범위를 확인하고 별도 승인).
 - 검증 순서: 핵심 질문 8~10개로 먼저 확인 → 결과가 좋으면 평가 범위 확대.
+- **배포 주소 확인 결과(2026-12-04, Claude 내장 브라우저)**: 페이지·스타일·`docs.json`(15청크) 모두 200으로 열리고, Ollama에 연결하지 못하는 상황의 안내 화면("Ollama를 실행하고 허용 출처(OLLAMA_ORIGINS)와 브라우저의 로컬 네트워크 접근을 확인하세요" + 다시 확인 버튼)이 표시됐다. 이 브라우저는 https 페이지에서 `localhost:11434` 요청을 차단(`ERR_BLOCKED_BY_CLIENT`)해서 **배포 주소에서 질문 → 답변까지의 확인과 Q1~Q9 재확인은 하지 못했다(미완료)**. 일반 Chrome에서는 로컬 네트워크 접근 허용 안내가 뜨고, Ollama를 `OLLAMA_ORIGINS=https://k-im-rose.github.io`로 시작해야 연결될 것으로 보이나 이 경로는 아직 시험하지 않았다. 이는 교안용 앱 구조(방문자 PC의 Ollama)의 한계이며, 일반 방문자용 서버 모델이 필요한 이유 중 하나다.
+- 배포 중 발견: ① gh 토큰에 `workflow` 권한이 없어 Actions 워크플로 푸시가 거부됨 → `gh-pages` 브랜치 방식으로 변경. ② 첫 커밋 작성자 이메일이 로컬 호스트명 형태여서 공개 전에 GitHub noreply 주소로 바꿔 다시 올림(저장소 생성 직후라 이력 재작성). ③ Pages 설정 API가 `gh-pages` 브랜치가 생기기 전에는 거부됨.
