@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>챗봇 통합 시험 (가짜 모델)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="chatbot-widget.css">
+<style>body{margin:0;background:#F8F7F3;font-family:Pretendard,sans-serif;color:#33352f;padding:48px 24px;line-height:1.8}main{max-width:640px;margin:auto}</style></head>
+<body><main><h1>챗봇 통합 시험 — 가짜 모델</h1>
+<p>질문 입력 → 브라우저 검색(청크 ID 선택) → 로컬 가짜 Worker 요청 → 답변·출처 표시 흐름을 확인하는 시험 화면입니다. 모델 답변은 가짜이며 Cloudflare는 호출하지 않습니다. 사이트에는 배포되어 있지 않습니다.</p></main>
+<script src="chatbot-widget.js"></script>
+<script type="module">
+import { createRetriever } from "./rag-client.mjs";
+const docs = (await (await fetch("/data/docs.json")).json()).docs;
+const qv = await (await fetch("/widget/test-qvecs.json")).json();
+// 통합 시험용 대용 임베더: 추천 질문 6개만 벡터가 있고 그 밖의 질문은 null(BM25만 사용). 실제 서비스는 브라우저 임베더로 교체.
+const retrieve = createRetriever({ docs, embed: async (t) => qv[t] ?? null });
+PortfolioChat({ provider: PortfolioChat.relayProvider({ endpoint: "/api/chat", retrieve, mode: "test" }) });
+</script></body></html>

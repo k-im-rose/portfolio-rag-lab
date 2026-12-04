@@ -1,0 +1,53 @@
+/* 포트폴리오 챗봇 위젯 — 사이트 cv.css 디자인 토큰(종이색·잉크·세이지·샌드, Pretendard)을 그대로 쓴다. 장식·캐릭터 없음. */
+.pfw { --paper:#F8F7F3; --ink:#252723; --text:#33352f; --soft:#5f625a; --sage:#797E73; --sand:#B0A58E; --rule:#bcbab0; --hair:#dcdad1; --tint:#E4E5DE;
+  --sans: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-family:var(--sans); color:var(--text); font-size:15px; line-height:1.65; }
+.pfw *, .pfw *::before, .pfw *::after { box-sizing:border-box; }
+.pfw button { font:inherit; color:inherit; cursor:pointer; }
+.pfw button.pfw-launch { position:fixed; right:20px; bottom:20px; z-index:2147483000; display:flex; align-items:center; gap:8px; height:48px; padding:0 20px 0 16px; border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:24px; font-weight:600; font-size:15px; }
+.pfw button.pfw-launch svg { stroke:#fff; }
+.pfw button:focus-visible { outline:2px solid var(--sage); outline-offset:2px; }
+/* 입력창: 두꺼운 바깥 윤곽선 대신 잉크색 1px 테두리 + 1px 링으로 포커스를 표시(대비 유지) */
+.pfw textarea:focus-visible { outline:none; border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }
+.pfw-panel { position:fixed; right:20px; bottom:20px; z-index:2147483001; width:380px; height:min(600px, calc(100vh - 40px)); display:none; flex-direction:column; background:var(--paper); border:1px solid var(--rule); border-radius:14px; box-shadow:0 8px 32px rgba(37,39,35,.16); overflow:hidden; }
+.pfw[data-open="true"] .pfw-panel { display:flex; }
+.pfw-panel:focus { outline:none; }
+.pfw[data-open="true"] .pfw-launch { display:none; }
+.pfw[data-expanded="true"] .pfw-panel { width:min(760px, calc(100vw - 40px)); height:calc(100vh - 40px); }
+.pfw-head { display:flex; align-items:center; gap:4px; padding:12px 12px 12px 18px; border-bottom:1px solid var(--hair); }
+.pfw-title { flex:1; font-weight:700; color:var(--ink); font-size:16px; }
+.pfw-icon { width:36px; height:36px; display:grid; place-items:center; border:0; background:transparent; border-radius:8px; color:var(--soft); }
+.pfw-icon:hover { background:var(--tint); color:var(--ink); }
+.pfw-mode { margin:0; padding:7px 18px; font-size:12.5px; font-weight:600; background:#EFE6CF; color:#5a4a1d; border-bottom:1px solid var(--sand); }
+.pfw-body { flex:1; min-height:0; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:14px; }
+.pfw-cards { display:flex; flex-direction:column; gap:8px; }
+.pfw-card { display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:11px 14px; background:#fff; border:1px solid var(--hair); border-radius:10px; }
+.pfw-card:hover { border-color:var(--sage); background:var(--tint); }
+.pfw-card svg { flex:none; color:var(--sage); }
+.pfw-msg { max-width:92%; padding:10px 14px; border-radius:12px; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; }
+.pfw-msg.user { align-self:flex-end; background:var(--ink); color:var(--paper); border-bottom-right-radius:4px; }
+.pfw-msg.bot { align-self:flex-start; background:#fff; border:1px solid var(--hair); border-bottom-left-radius:4px; }
+.pfw-msg.bot.test { border-style:dashed; border-color:var(--sand); }
+.pfw-src { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.pfw-src a { font-size:12.5px; padding:2px 10px; border:1px solid var(--rule); border-radius:999px; color:var(--soft); text-decoration:none; background:var(--paper); }
+.pfw-src a:hover { border-color:var(--sage); color:var(--ink); }
+.pfw-follow { display:flex; flex-wrap:wrap; gap:6px; }
+.pfw-follow button { font-size:13.5px; padding:6px 12px; border:1px solid var(--rule); border-radius:999px; background:transparent; color:var(--text); }
+.pfw-follow button:hover { background:var(--tint); }
+.pfw-foot { padding:10px 14px 12px; border-top:1px solid var(--hair); background:var(--paper); }
+.pfw-note { margin:0 0 8px; font-size:11.5px; color:var(--soft); }
+.pfw-form { display:flex; align-items:flex-end; gap:8px; }
+.pfw-input { flex:1; resize:none; max-height:120px; min-height:44px; padding:10px 12px; font:inherit; font-size:15px; border:1px solid var(--rule); border-radius:10px; background:#fff; color:var(--ink); }
+.pfw button.pfw-send { flex:none; width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; border-radius:10px; background:var(--ink); color:#fff; }
+.pfw button.pfw-send:disabled { opacity:.4; cursor:default; }
+.pfw-dots::after { content:"…"; animation:pfw-b 1s steps(3) infinite; }
+@keyframes pfw-b { 0%{opacity:.2} 50%{opacity:1} 100%{opacity:.2} }
+@media (max-width:640px) {
+  .pfw-panel, .pfw[data-expanded="true"] .pfw-panel { right:0; bottom:0; left:0; top:0; width:100%; height:100dvh; border:0; border-radius:0; }
+  .pfw-expand { display:none; }
+  .pfw-input { font-size:16px; } /* iOS 자동 확대 방지 */
+}
+@media (prefers-reduced-motion:reduce) { .pfw-dots::after { animation:none; } }
+
+/* 페이지 맨 아래 글자가 떠 있는 버튼에 가려지지 않도록 호스트 페이지 하단에 여백을 둔다 */
+body.pfw-on { padding-bottom: 76px; }

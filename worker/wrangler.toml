@@ -1,0 +1,22 @@
+# 방문자용 중계 Worker — 아직 배포하지 않았다(배포·모델 호출은 사용자 승인 후).
+name = "portfolio-chat-relay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]
+
+[vars]
+ALLOWED_ORIGIN = "https://k-im-rose.github.io"
+MODEL = "@cf/zai-org/glm-4.7-flash"   # 후보. 한국어 품질 검증 전까지 확정 아님
+DAILY_LIMIT = "80"
+IP_LIMIT = "10"
+MAX_OUTPUT_TOKENS = "400"
