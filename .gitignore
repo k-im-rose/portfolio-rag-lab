@@ -1,0 +1,17 @@
+# 비공개 작업 자료(경력 초안, 평가 공격 문항, 대조 기록, 헤드헌터 피드백 등). 절대 커밋하지 않는다.
+private/
+# 비밀값
+.env
+.env.*
+.dev.vars
+# 빌드·의존성
+node_modules/
+dist/
+app/dist/
+# 로컬 모델 캐시, 로그
+*.onnx
+*.onnx_data
+logs/
+.DS_Store
+models/
+.claude/

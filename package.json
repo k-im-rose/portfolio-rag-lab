@@ -1,0 +1,18 @@
+{
+  "name": "portfolio-rag-lab",
+  "version": "1.0.0",
+  "description": "김민지 포트폴리오(https://k-im-rose.github.io)를 질문으로 탐색하는 RAG 챗봇을 만들고 검증하는 실습 저장소. 모두의연구소 04-05 메인 퀘스트 과제이기도 하다.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "onnxruntime-node": "^1.31.1"
+  }
+}

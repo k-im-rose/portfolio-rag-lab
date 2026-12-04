@@ -1,0 +1,82 @@
+/* 기존 포트폴리오(cv.css)의 디자인 토큰과 같은 값을 사용한다: 종이색 배경, 먹색 글자, 세이지 포인트, Pretendard. */
+:root {
+  --paper: #F8F7F3; --ink: #252723; --text: #33352f; --soft: #5f625a;
+  --sage: #797E73; --sand: #B0A58E; --rule: #bcbab0; --hair: #dcdad1;
+  --warn: #8a5a1f; --err: #9b3b2f;
+  --sans: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.7; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.sheet { max-width: 880px; margin: 0 auto; padding: 56px 24px 120px; }
+.kicker { margin: 0; font-size: 15px; color: var(--sage); font-weight: 600; }
+h1 { margin: 8px 0 12px; font-size: clamp(40px, 7vw, 72px); line-height: 1.05; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); }
+.lede { margin: 0 0 28px; max-width: 36em; color: var(--soft); }
+.status { margin: 0 0 20px; border-top: 2px solid var(--ink); }
+.status div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 15.5px; }
+.status dt { color: var(--sage); font-weight: 700; }
+.status dd { margin: 0; }
+.status dd.ok { color: #2f6b3a; } .status dd.down, .status dd.no-model { color: var(--err); }
+.note { font-size: 15px; color: var(--soft); }
+
+.banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0; padding: 10px 14px; border: 1px solid var(--err); background: #f6ebe8; color: var(--err); font-size: 15px; border-radius: 6px; }
+.banner button, .error button { flex: none; padding: 4px 12px; border: 1px solid currentColor; background: transparent; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.banner.small { margin: 0 12px 8px; }
+
+/* 우측 하단 진입 버튼: 고객센터 말풍선 대신 이력서 표지의 알약 버튼 문법(먹색 면 + 종이색 글자)을 따른다 */
+.launcher { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 14px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 6px 20px rgba(37,39,35,.22); }
+.launcher:hover { background: #000; }
+.launcher .mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); color: var(--ink); font-weight: 900; font-size: 15px; }
+
+.panel { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; width: 400px; height: min(640px, calc(100dvh - 48px)); background: var(--paper); border: 1px solid var(--ink); border-radius: 12px; box-shadow: 0 12px 40px rgba(37,39,35,.25); overflow: hidden; }
+.panel.expanded { width: min(960px, calc(100vw - 48px)); height: calc(100dvh - 48px); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 12px 18px; border-bottom: 2px solid var(--ink); font-size: 18px; letter-spacing: -0.02em; }
+.head-actions button { width: 36px; height: 36px; border: 0; background: transparent; font-size: 17px; border-radius: 50%; }
+.head-actions button:hover { background: var(--hair); }
+.disclaimer { margin: 0; padding: 8px 18px; font-size: 13.5px; line-height: 1.5; color: var(--soft); border-bottom: 1px solid var(--hair); }
+.messages { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+.turn.user { align-self: flex-end; max-width: 85%; }
+.turn.assistant { align-self: stretch; }
+.bubble { margin: 0; font-size: 16px; line-height: 1.65; }
+.bubble.user { padding: 8px 14px; background: var(--ink); color: var(--paper); border-radius: 14px 14px 2px 14px; }
+.bubble.bot { padding: 0; }
+.answer { margin: 0; white-space: pre-wrap; }
+.meta { margin: 6px 0 0; font-size: 12.5px; color: var(--soft); line-height: 1.5; }
+.warn { margin: 6px 0; padding: 6px 10px; font-size: 13.5px; line-height: 1.5; color: var(--warn); background: #f4ecdc; border-left: 3px solid var(--sand); }
+.error { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; padding: 8px 12px; color: var(--err); background: #f6ebe8; border-radius: 6px; font-size: 14px; line-height: 1.5; }
+.dots { color: var(--sage); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { display: inline-block; padding: 3px 11px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; line-height: 1.6; color: var(--ink); text-decoration: none; background: #fff; }
+.chip:hover { background: var(--sage); border-color: var(--sage); color: #fff; }
+.chip b { color: var(--sage); } .chip:hover b { color: #fff; }
+.suggest p { margin: 0 0 8px; font-size: 14px; color: var(--sage); font-weight: 700; }
+.suggest button { display: block; width: 100%; margin: 0 0 8px; padding: 10px 14px; text-align: left; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-size: 15.5px; }
+.suggest button:hover:not(:disabled) { border-color: var(--ink); }
+.suggest button:disabled { opacity: .5; cursor: not-allowed; }
+
+.debug, .judge { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--soft); border-top: 1px dashed var(--rule); padding-top: 6px; }
+.debug summary, .judge summary { cursor: pointer; }
+.debug ol { margin: 6px 0; padding-left: 20px; }
+.judge .badge { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--sage); color: #fff; font-weight: 700; margin-right: 6px; }
+.judge.err summary { color: var(--err); }
+.judge pre { max-height: 180px; overflow: auto; padding: 8px; background: #fff; border: 1px solid var(--hair); white-space: pre-wrap; font-size: 12px; }
+.judge button { padding: 2px 12px; border: 1px solid var(--rule); border-radius: 999px; background: #fff; font-size: 12.5px; }
+
+.composer { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.composer textarea { flex: 1; resize: none; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-size: 16px; line-height: 1.5; }
+.composer button { height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.composer button:disabled { opacity: .4; cursor: not-allowed; }
+.composer button.stop { background: transparent; color: var(--err); border: 1px solid var(--err); }
+
+/* 모바일: 전체 화면 */
+@media (max-width: 720px) {
+  .sheet { padding: 40px 18px 120px; }
+  .launcher { right: 16px; bottom: 16px; }
+  .panel, .panel.expanded { inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .head-actions button:first-child { display: none; } /* 이미 전체 화면이므로 확대 버튼 숨김 */
+  .composer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .composer textarea { font-size: 16px; } /* iOS 자동 확대 방지 */
+}

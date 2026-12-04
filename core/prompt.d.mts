@@ -1,0 +1,11 @@
+import type { Hit } from "./retrieve.mjs";
+export type Msg = { role: "system" | "user" | "assistant"; content: string };
+export const REFUSAL: string;
+export const SETTINGS: { variant: string; answerLengthRule: string; historyTurns: number };
+export function kstNow(): string;
+export function systemPrompt(weak: boolean, opts?: { variant?: string; answerLengthRule?: string }): string;
+export function buildMessages(history: Msg[], question: string, results: Hit[], weak: boolean, opts?: { variant?: string; answerLengthRule?: string }): Msg[];
+export function searchQuery(history: Msg[], q: string): string;
+export function checkAnswer(answer: string, hits: Hit[], question?: string): { cited: string[]; valid: string[]; invalid: string[]; isRefusal: boolean; ungroundedNumbers: string[]; noCitation: boolean };
+export function guardAnswer(answer: string, hits: Hit[], question?: string): { text: string; sourceIds: string[]; fallback: boolean; refused?: boolean; reasons: string[]; chk: ReturnType<typeof checkAnswer> };
+export function answerabilityGate(question: string, hits: Hit[]): { blocked: boolean; topic?: string; text?: string };
